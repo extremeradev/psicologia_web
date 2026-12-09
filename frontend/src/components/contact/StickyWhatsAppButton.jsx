@@ -1,7 +1,6 @@
 import { useLocation } from "react-router-dom";
 
-const whatsappUrl =
-  "https://wa.me/34711242379?";
+const whatsappUrl = "https://wa.me/34711242379?";
 
 export default function StickyWhatsAppButton() {
   const { pathname } = useLocation();
@@ -16,7 +15,7 @@ export default function StickyWhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escríbeme por WhatsApp para solicitar información o una cita"
-      className="fixed inset-x-4 bottom-4 z-40 flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 font-semibold text-white shadow-lg md:hidden"
+      className="fixed inset-x-4 bottom-4 z-40 flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 font-semibold text-white shadow-lg transition hover:scale-105 hover:bg-[#20bd5a] md:inset-x-auto md:bottom-6 md:right-6"
     >
       <svg
         className="h-5 w-5 flex-shrink-0"
