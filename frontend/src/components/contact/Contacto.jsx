@@ -1,7 +1,6 @@
 import { useState } from "react";
 import FadeInOnScroll from "../fadeinonscroll/FadeInOnScroll";
 import image1 from "../../assets/contacto1.webp";
-import image1Avif from "../../assets/contacto1.avif";
 import {
   Mail,
   MapPin,
@@ -62,10 +61,8 @@ export default function Contacto() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Número de teléfono de destino (formato internacional sin el signo '+')
     const phoneWhatsapp = "34711242379";
 
-    // Construcción del mensaje predeterminado
     const textMessage = [
       `*Nombre:* ${form.nombre}`,
       form.email ? `*Email:* ${form.email}` : null,
@@ -75,16 +72,11 @@ export default function Contacto() {
       .filter(Boolean)
       .join("\n");
 
-    // Codificar el texto para que sea seguro en una URL
     const encodedMessage = encodeURIComponent(textMessage);
-
-    // Enlace a la API de WhatsApp
     const whatsappUrl = `https://wa.me/${phoneWhatsapp}?text=${encodedMessage}`;
 
-    // Abrir WhatsApp en una nueva pestaña
     window.open(whatsappUrl, "_blank");
 
-    // Opcional: mostrar mensaje de confirmación y reiniciar formulario
     setStatus("success");
     setForm(initialForm);
   };
@@ -92,20 +84,15 @@ export default function Contacto() {
   return (
     <>
       {/* Hero */}
-      <section className="relative h-72 md:h-96">
-        <div className="absolute inset-0">
-          <picture className="absolute inset-0 block">
-            <source srcSet={image1Avif} type="image/avif" />
-            <img
-              className="absolute inset-0 w-full h-full object-cover"
-              src={image1}
-              alt="Consulta de psicología de Sandra Fernández en Jaén"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-          <div className="absolute inset-0 bg-black/40" />
-        </div>
+      <section className="relative h-72 md:h-96 overflow-hidden">
+        <img
+          src={image1}
+          alt="Consulta de psicología de Sandra Fernández en Jaén"
+          className="absolute inset-0 w-full h-full object-cover"
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 bg-black/40" />
+
         <div className="relative z-10 h-full flex items-center justify-center">
           <FadeInOnScroll>
             <div className="text-center text-white px-6 -translate-y-6 md:-translate-y-10">
