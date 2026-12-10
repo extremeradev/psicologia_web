@@ -1,12 +1,13 @@
 import { useState } from "react";
 import FadeInOnScroll from "../fadeinonscroll/FadeInOnScroll";
-import image1 from "../../assets/contacto1.webp";
+import image1 from "../../assets/contacto1.avif";
 import {
   Mail,
   MapPin,
   Clock,
   Send,
   CheckCircle,
+  Phone,
 } from "lucide-react";
 
 function WhatsAppLogo({ className }) {
@@ -21,6 +22,8 @@ function WhatsAppLogo({ className }) {
     </svg>
   );
 }
+
+const PHONE_NUMBER = "+34711242379";
 
 const contactInfo = [
   {
@@ -167,7 +170,8 @@ export default function Contacto() {
                   Envíame un mensaje
                 </h3>
                 <p className="text-sm text-gray-600 -mt-3 mb-5">
-                  Se abrirá WhatsApp para que revises y envíes el mensaje.
+                  Se abrirá WhatsApp para que revises y envíes el mensaje, o
+                  puedes llamar directamente.
                 </p>
 
                 <form onSubmit={handleSubmit} className="space-y-5">
@@ -238,19 +242,34 @@ export default function Contacto() {
                     />
                   </div>
 
-                  <button
-                    type="submit"
-                    className="
-                      w-full inline-flex items-center justify-center gap-2
-                      px-8 py-4 rounded-xl
-                      bg-[#3A3B70]/80 text-white font-semibold
-                      hover:bg-[#3A3B70] transition-colors
-                      cursor-pointer
-                    "
-                  >
-                    Enviar por WhatsApp
-                    <Send className="w-4 h-4" />
-                  </button>
+                  <div className="space-y-3">
+                    <button
+                      type="submit"
+                      className="
+                        w-full inline-flex items-center justify-center gap-2
+                        px-8 py-4 rounded-xl
+                        bg-[#3A3B70]/80 text-white font-semibold
+                        hover:bg-[#3A3B70] transition-colors
+                        cursor-pointer
+                      "
+                    >
+                      Enviar por WhatsApp
+                      <Send className="w-4 h-4" />
+                    </button>
+
+                    <a
+                      href={`tel:${PHONE_NUMBER}`}
+                      className="
+                        w-full inline-flex items-center justify-center gap-2
+                        px-8 py-4 rounded-xl
+                        border-2 border-[#3A3B70] text-[#3A3B70] font-semibold
+                        hover:bg-[#3A3B70] hover:text-white transition-colors
+                      "
+                    >
+                      <Phone className="w-4 h-4" />
+                      Llamar por teléfono
+                    </a>
+                  </div>
 
                   {status === "success" && (
                     <div className="flex items-center gap-2 text-green-600 bg-green-50 px-4 py-3 rounded-xl">

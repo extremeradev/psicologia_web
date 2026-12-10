@@ -8,7 +8,6 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import despacho1 from "../../assets/IMG_8653.webp";
 import despacho1Avif from "../../assets/IMG_8653.avif";
 
 const services = [
@@ -47,7 +46,7 @@ export default function Services() {
           <picture className="absolute inset-0 block h-full w-full">
             <source srcSet={despacho1Avif} type="image/avif" />
             <img
-              src={despacho1}
+              src={despacho1Avif}
               alt=""
               aria-hidden="true"
               fetchPriority="high"

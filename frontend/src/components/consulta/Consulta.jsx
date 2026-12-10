@@ -1,22 +1,17 @@
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import despacho1 from "../../assets/IMG_8529.webp";
 import despacho1Avif from "../../assets/IMG_8529.avif";
-import escritorio1 from "../../assets/IMG_8653.webp";
 import escritorio1Avif from "../../assets/IMG_8653.avif";
-import escritorio2 from "../../assets/IMG_8647.webp";
 import escritorio2Avif from "../../assets/IMG_8647.avif";
-import mesita1 from "../../assets/IMG_8649.webp";
 import mesita1Avif from "../../assets/IMG_8649.avif";
-import sillones from "../../assets/IMG_8562.webp";
 import sillonesAvif from "../../assets/IMG_8562.avif";
 
 const photos = [
-  { src: despacho1, avif: despacho1Avif, alt: "Vista general de la consulta" },
-  { src: escritorio1, avif: escritorio1Avif, alt: "Escritorio de la consulta" },
-  { src: escritorio2, avif: escritorio2Avif, alt: "Detalle del escritorio" },
-  { src: mesita1, avif: mesita1Avif, alt: "Detalle de la mesita de la consulta" },
-  { src: sillones, avif: sillonesAvif, alt: "Sillones de la consulta" },
+  { src: despacho1Avif, alt: "Vista general de la consulta" },
+  { src: escritorio1Avif, alt: "Escritorio de la consulta" },
+  { src: escritorio2Avif, alt: "Detalle del escritorio" },
+  { src: mesita1Avif, alt: "Detalle de la mesita de la consulta" },
+  { src: sillonesAvif, alt: "Sillones de la consulta" },
 ];
 
 export default function Consulta() {
@@ -73,17 +68,14 @@ export default function Consulta() {
                 role="group"
                 aria-roledescription="diapositiva"
               >
-                <picture className="block h-full w-full">
-                  <source srcSet={photo.avif} type="image/avif" />
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading={index === activeIndex ? "eager" : "lazy"}
-                    fetchPriority={index === activeIndex ? "high" : "low"}
-                    decoding="async"
-                    className="h-full w-full object-contain"
-                  />
-                </picture>
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading={index === activeIndex ? "eager" : "lazy"}
+                  fetchPriority={index === activeIndex ? "high" : "low"}
+                  decoding="async"
+                  className="h-full w-full object-contain"
+                />
               </div>
             ))}
           </div>

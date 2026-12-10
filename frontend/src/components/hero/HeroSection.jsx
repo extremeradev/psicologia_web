@@ -1,4 +1,3 @@
-import psicologa from "../../assets/hero3.webp";
 import psicologaAvif from "../../assets/hero3.avif";
 import { Link } from "react-router-dom";
 
@@ -34,7 +33,7 @@ const HeroSection = () => {
         >
           <source srcSet={psicologaAvif} type="image/avif" />
           <img
-            src={psicologa}
+            src={psicologaAvif}
             alt="Sandra Fernández, psicóloga colegiada en Jaén"
             fetchPriority="high"
             decoding="async"

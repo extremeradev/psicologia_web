@@ -1,7 +1,5 @@
 import FadeInOnScroll from "../fadeinonscroll/FadeInOnScroll";
-import image1 from "../../assets/IMG_8649.webp";
 import image1Avif from "../../assets/IMG_8649.avif";
-import image2 from "../../assets/hero3.webp";
 import image2Avif from "../../assets/hero3.avif";
 import { Brain } from "lucide-react";
 
@@ -15,7 +13,7 @@ export default function SobreMi() {
           <source srcSet={image1Avif} type="image/avif" />
           <img
             className="absolute inset-0 w-full h-full object-cover"
-            src={image1}
+            src={image1Avif}
             alt=""
             fetchPriority="high"
             decoding="async"
@@ -65,7 +63,7 @@ export default function SobreMi() {
               <picture className="block h-full w-full">
                 <source srcSet={image2Avif} type="image/avif" />
                 <img
-                  src={image2}
+                  src={image2Avif}
                   className="w-full h-full object-cover"
                   alt="Sandra Fernández, psicóloga"
                   loading="lazy"
